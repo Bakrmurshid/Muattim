@@ -1,0 +1,24 @@
+name: Build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build Muattim and verify the executable
+        shell: pwsh
+        run: |
+          ./build.ps1
+          if ($LASTEXITCODE -ne 0) { throw "Compilation failed" }
+          $assembly = [Reflection.AssemblyName]::GetAssemblyName("$PWD/Muattim.exe")
+          if ($assembly.Name -ne "Muattim") { throw "Unexpected assembly" }
