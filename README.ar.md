@@ -2,11 +2,11 @@
 
 ![مُعتّم لويندوز](docs/cover-ar.png)
 
-[![تنزيل النسخة المحمولة · ZIP](https://img.shields.io/badge/%D8%AA%D9%86%D8%B2%D9%8A%D9%84%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%85%D9%88%D9%84%D8%A9%20%C2%B7%20ZIP-137D6D?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Bakrmurshid/Muattim/releases/download/v1.1.0/Muattim-Portable.zip) &nbsp; [![تنزيل المثبت · EXE](https://img.shields.io/badge/%D8%AA%D9%86%D8%B2%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%AB%D8%A8%D8%AA%20%C2%B7%20EXE-26282A?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Bakrmurshid/Muattim/releases/download/v1.1.0/Muattim-Setup.exe)
+[![تنزيل النسخة المحمولة · ZIP](https://img.shields.io/badge/%D8%AA%D9%86%D8%B2%D9%8A%D9%84%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%85%D9%88%D9%84%D8%A9%20%C2%B7%20ZIP-126897?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Bakrmurshid/Muattim/releases/download/v1.2.0/Muattim-Portable.zip) &nbsp; [![تنزيل المثبت · EXE](https://img.shields.io/badge/%D8%AA%D9%86%D8%B2%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%AB%D8%A8%D8%AA%20%C2%B7%20EXE-203B52?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Bakrmurshid/Muattim/releases/download/v1.2.0/Muattim-Setup.exe)
 
-[![تنزيل أحدث إصدار](https://img.shields.io/github/v/release/Bakrmurshid/Muattim?label=%D8%AA%D9%86%D8%B2%D9%8A%D9%84&color=0879cc)](https://github.com/Bakrmurshid/Muattim/releases/download/v1.1.0/Muattim-Portable.zip) [![عدد التنزيلات](https://img.shields.io/github/downloads/Bakrmurshid/Muattim/total?label=%D8%A7%D9%84%D8%AA%D9%86%D8%B2%D9%8A%D9%84%D8%A7%D8%AA&color=008990)](https://github.com/Bakrmurshid/Muattim/releases) [![Windows 11](https://img.shields.io/badge/Windows-11-1475ba)](#التوافق) [![MIT](https://img.shields.io/badge/%D8%A7%D9%84%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-MIT-659800)](LICENSE) [![حالة البناء](https://img.shields.io/github/actions/workflow/status/Bakrmurshid/Muattim/build.yml?branch=main&label=%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1)](https://github.com/Bakrmurshid/Muattim/actions/workflows/build.yml)
+[![تنزيل أحدث إصدار](https://img.shields.io/github/v/release/Bakrmurshid/Muattim?label=%D8%AA%D9%86%D8%B2%D9%8A%D9%84&color=0879cc)](https://github.com/Bakrmurshid/Muattim/releases/download/v1.2.0/Muattim-Portable.zip) [![عدد التنزيلات](https://img.shields.io/github/downloads/Bakrmurshid/Muattim/total?label=%D8%A7%D9%84%D8%AA%D9%86%D8%B2%D9%8A%D9%84%D8%A7%D8%AA&color=008990)](https://github.com/Bakrmurshid/Muattim/releases) [![Windows 11](https://img.shields.io/badge/Windows-11-1475ba)](#التوافق) [![MIT](https://img.shields.io/badge/%D8%A7%D9%84%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-MIT-659800)](LICENSE) [![حالة البناء](https://img.shields.io/github/actions/workflow/status/Bakrmurshid/Muattim/build.yml?branch=main&label=%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1)](https://github.com/Bakrmurshid/Muattim/actions/workflows/build.yml)
 
-[English](README.md) · [تفاصيل الإصدار](https://github.com/Bakrmurshid/Muattim/releases/tag/v1.1.0)
+[English](README.md) · [تفاصيل الإصدار](https://github.com/Bakrmurshid/Muattim/releases/tag/v1.2.0)
 
 </div>
 
@@ -25,10 +25,16 @@
 
 اسحب المؤشر لنقله، أو انقر بزر الماوس الأيمن لتثبيته. لتغيير اللغة اختر **Settings** ثم **العربية**.
 
+## المظهر
+
+يبدأ مُعتّم بالوضع الداكن مع الشفافية. افتح **الإعدادات** وأوقف **الوضع الداكن** لاختيار المظهر الفاتح. ولخلفية معتمة، أوقف **الشفافية**. يحفظ التطبيق الخيارين. عند تفعيل التباين العالي في ويندوز تتوقف الشفافية تلقائيًا.
+
+<img src="docs/brightness-ar.png" width="45%" alt="الوضع الداكن"> <img src="docs/brightness-ar-light.png" width="45%" alt="الوضع الفاتح">
+
 <details>
 <summary>معاينة الإعدادات</summary>
 
-<img src="docs/settings-ar.png" width="340" alt="إعدادات النسخة المحمولة">
+<img src="docs/settings-ar.png" width="45%" alt="إعدادات النسخة المحمولة"> <img src="docs/settings-ar-light.png" width="45%" alt="الإعدادات في الوضع الفاتح">
 
 </details>
 
