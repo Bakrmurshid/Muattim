@@ -49,7 +49,7 @@ class Meter : FloatPanel
     public void Language(bool english)
     {
         en = english;
-        card.Padding = en ? new Padding(S(46), 0, 0, 0) : new Padding(0, 0, S(46), 0);
+
         Text = T("مُعتّم", "Muattim");
         card.Text = T("السطوع", "Brightness");
         card.Invalidate();
@@ -290,12 +290,6 @@ class Meter : FloatPanel
         {
             if (e.Button != MouseButtons.Left)
                 return;
-            if (en ? e.X < S(46) : e.X >= S(292))
-            {
-                if (e.Y < S(60)) Back();
-                else if (e.Y < S(112)) open();
-                return;
-            }
             if (editing) return;
             if (e.Y >= S(173))
             {
@@ -304,15 +298,15 @@ class Meter : FloatPanel
             else if (e.Y >= S(91) && e.Y < S(154))
             {
                 sliding = true;
-                SetLevel(e.X - (en ? S(46) : 0));
+                SetLevel(e.X);
             }
-            else if (e.Y < S(40) && (en ? e.X > S(290) : e.X < S(48)))
+            else if (e.Y < S(40) && (en ? e.X > S(244) : e.X < S(48)))
                 Dismiss();
         };
         card.MouseMove += delegate (object s, MouseEventArgs e)
         {
             if (sliding && e.Button == MouseButtons.Left)
-                SetLevel(e.X - (en ? S(46) : 0));
+                SetLevel(e.X);
         };
         card.MouseUp += delegate
         {
@@ -402,11 +396,19 @@ class Meter : FloatPanel
             settings.Hide();
     }
 
+    public void RefreshTheme()
+    {
+        card.BackColor = Palette.Paper;
+        card.Opacity = Palette.Transparent && !SystemInformation.HighContrast
+            ? (Palette.Dark ? 0.86 : 0.90) : 1;
+        card.Invalidate(true);
+    }
+
     void Popup()
     {
         if (!Visible)
             return;
-        card.Bounds = new Rectangle(Math.Max(bar.Left, Math.Min(bar.Right - S(338), Left + Width / 2 - S(169))), bar.Top - S(editing ? 328 : 229), S(338), S(editing ? 321 : 222));
+        card.Bounds = new Rectangle(Math.Max(bar.Left, Math.Min(bar.Right - S(292), Left + Width / 2 - S(146))), bar.Top - S(editing ? 370 : 229), S(292), S(editing ? 363 : 222));
         int round = 2;
         DwmSetWindowAttribute(card.Handle, 33, ref round, 4);
         card.Show();
@@ -477,7 +479,7 @@ class Meter : FloatPanel
 
     void Symbol(Graphics g, float x, float y)
     {
-        using (var p = new Pen(x == 32 ? (value < 0 ? Palette.Teal : Palette.Coral) : Accent, 1.6f))
+        using (var p = new Pen(x == 14 ? Accent : (value < 0 ? Palette.Teal : Palette.Coral), 1.6f))
         {
             g.DrawEllipse(p, x - 4, y - 4, 8, 8);
             for (int i = 0; i < 8; i++)
@@ -495,46 +497,43 @@ class Meter : FloatPanel
         g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
         g.ScaleTransform(scale, scale);
         g.SmoothingMode = SmoothingMode.AntiAlias;
-        g.Clear(Palette.Ink);
-        int rail = en ? 0 : 292;
-        using (var path = Palette.Box(rail + 6, editing ? 62 : 14, 34, 34, 9))
-        using (var brush = new SolidBrush(Palette.Teal))
-            g.FillPath(brush, path);
-        LabelAt(g, "☀", 21, Color.White, rail, 12, 46, 36, false);
-        LabelAt(g, "⚙", 21, Color.White, rail, 60, 46, 36, false);
+        g.Clear(Palette.Paper);
         if (editing) return;
-        if (en) g.TranslateTransform(46, 0);
-        Color grey = Palette.Muted;
-        g.FillRectangle(Brushes.White, 0, 0, 292, 222);
-        using (var dark = new SolidBrush(Palette.Ink))
-            g.FillRectangle(dark, 0, 0, 292, 40);
-        using (var paper = new SolidBrush(Palette.Paper))
-            g.FillRectangle(paper, 0, 163, 292, 59);
-        using (var path = Palette.Box(14, 173, 264, 37, 10))
-        using (var fill = new SolidBrush(Palette.Teal))
-            g.FillPath(fill, path);
-        LabelAt(g, "×", 21, Color.White, en ? 248 : 8, 4, 36, 36, false);
-        LabelAt(g, Text, 16, Color.White, en ? 17 : 165, 5, 110, 36, true);
-        Symbol(g, 32, 74);
-        LabelAt(g, Percent, 29, Palette.Ink, 46, 51, 94, 45, true);
-        LabelAt(g, !valid ? T("غير متاح", "Unavailable") : value < 0 ? T("تعتيم إضافي", "Extra dimming") : T("سطوع ويندوز", "Windows brightness"), 14, value < 0 ? Palette.Teal : Palette.Coral, 137, 52, 149, 44, false);
+
+        Color accent = value < 0 ? Palette.Teal : Palette.Coral;
+        using (var wash = new LinearGradientBrush(new Rectangle(0, 0, 292, 222),
+            Color.FromArgb(28, accent), Color.Transparent, 55f))
+            g.FillRectangle(wash, 0, 0, 292, 222);
+
+        LabelAt(g, "×", 21, Palette.Muted, en ? 249 : 7, 2, 36, 36, false);
+        LabelAt(g, Text, 15, Palette.Ink, en ? 11 : 191, 3, 90, 34, true);
+        Symbol(g, 29, 70);
+        LabelAt(g, Percent, 35, Palette.Ink, 43, 43, 106, 52, false);
+        LabelAt(g, !valid ? T("غير متاح", "Unavailable") : value < 0 ?
+            T("تعتيم إضافي", "Extra dimming") : T("سطوع ويندوز", "Windows brightness"),
+            13, Palette.Muted, 140, 46, 146, 48, false);
+
         float x = 22 + 248 * (value + 95) / 195f;
-        using (var p = new Pen(Color.FromArgb(223, 229, 228), 5))
+        using (var p = new Pen(Color.FromArgb(66, Palette.Ink), 4))
         {
             p.StartCap = p.EndCap = LineCap.Round;
             g.DrawLine(p, 22, 114, 270, 114);
-            p.Color = value < 0 ? Palette.Teal : Palette.Coral;
+            p.Color = accent;
             g.DrawLine(p, 22, 114, x, 114);
         }
-
-        using (var b = new SolidBrush(value < 0 ? Palette.Teal : Palette.Coral))
-            g.FillEllipse(b, x - 8, 106, 16, 16);
-        LabelAt(g, "-95%", 13, grey, 6, 127, 52, 24, false);
-        LabelAt(g, "0%", 13, grey, 115, 127, 56, 24, false);
-        LabelAt(g, "100%", 13, grey, 233, 127, 54, 24, false);
-        LabelAt(g, T("الإعدادات", "Settings"), 15, Color.White, 0, 173, 292, 37, true);
+        using (var halo = new SolidBrush(Color.FromArgb(48, accent)))
+            g.FillEllipse(halo, x - 12, 102, 24, 24);
+        using (var fill = new SolidBrush(accent))
+            g.FillEllipse(fill, x - 7, 107, 14, 14);
+        LabelAt(g, "-95%", 13, Palette.Muted, 6, 127, 52, 24, false);
+        LabelAt(g, "0%", 13, Palette.Muted, 115, 127, 56, 24, false);
+        LabelAt(g, "100%", 13, Palette.Muted, 233, 127, 54, 24, false);
+        using (var tile = Palette.Box(12, 170, 268, 40, 11))
+        using (var brush = new SolidBrush(Palette.Tile))
+            g.FillPath(brush, tile);
+        LabelAt(g, T("الإعدادات", "Settings"), 15, Palette.Ink, 0, 170, 292, 40, false);
+        LabelAt(g, en ? "›" : "‹", 22, Palette.Muted, en ? 238 : 18, 168, 36, 40, false);
     }
-
     protected override void Dispose(bool disposing)
     {
         if (disposing)
@@ -549,4 +548,3 @@ class Meter : FloatPanel
         base.Dispose(disposing);
     }
 }
-

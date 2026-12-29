@@ -1,7 +1,7 @@
-[Setup]
+﻿[Setup]
 AppId=Bakrmurshid.Muattim
 AppName=Muattim
-AppVersion=1.1.0
+AppVersion=1.2.0
 AppPublisher=Bakr
 AppPublisherURL=https://github.com/Bakrmurshid/Muattim
 DefaultDirName={localappdata}\Programs\Muattim

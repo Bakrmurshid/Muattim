@@ -6,7 +6,7 @@ using Microsoft.Win32;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.2.0.0")]
 class Muattim : Form
 {
     [DllImport("user32.dll")]
@@ -36,7 +36,7 @@ class Muattim : Form
     {
         Interval = 3000
     };
-    Color mint = Palette.Teal, muted = Palette.Muted;
+
     int Read(string k, int d)
     {
         return cfg.Get(k, d);
@@ -96,6 +96,8 @@ class Muattim : Form
 
     Muattim(bool login)
     {
+        Palette.Dark = Read("Dark", 1) != 0;
+        Palette.Transparent = Read("Transparent", 1) != 0;
         en = Read("English", Read("First", 1)) != 0;
         Save("English", en ? 1 : 0);
         Text = "مُعتّم";
@@ -111,7 +113,6 @@ class Muattim : Form
         ClientSize = new Size(380, 510);
         settings.Font = new Font("Segoe UI", 9);
         var title = Caption("", 0, 0, 292, 35, 10, Color.White);
-        title.BackColor = Palette.Ink;
         int i = 0;
         foreach (int p in new[]
         {
@@ -125,11 +126,10 @@ class Muattim : Form
         )
         {
             int v = p;
-            var preset = ActionButton(v + "%", 14 + i++ * 54, 41, 48, delegate
+            ActionButton(v + "%", 14 + i++ * 54, 41, 48, delegate
             {
                 Change(v);
             });
-            preset.ForeColor = v < 0 ? Palette.Teal : v == 0 ? Palette.Ink : Palette.Coral;
         }
 
         if (Read("First", 1) == 1 && !cfg.Startup)
@@ -146,8 +146,8 @@ class Muattim : Form
         if (Preferences.Portable)
         {
             auto.Visible = mini.Visible = false;
-            edition = Caption("", 14, 80, 264, 27, 9, muted);
-            location = Caption("", 14, 135, 264, 27, 9, muted);
+            edition = Caption("", 14, 80, 264, 27, 9, Palette.Muted);
+            location = Caption("", 14, 135, 264, 27, 9, Palette.Muted);
         }
 
         remember.CheckedChanged += delegate
@@ -159,8 +159,9 @@ class Muattim : Form
         {
             Save("Mini", mini.Checked ? 1 : 0);
         };
-        var shortcut = Caption("رفع وخفض السطوع", 159, 169, 116, 30, 9, muted, ContentAlignment.MiddleRight);
+        var shortcut = Caption("رفع وخفض السطوع", 159, 169, 116, 30, 9, Palette.Muted, ContentAlignment.MiddleRight);
         keys = Add(new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList }, "", 16, 170, 140, 30);
+        keys.FlatStyle = FlatStyle.Flat;
         keys.DrawMode = DrawMode.OwnerDrawFixed;
         keys.DrawItem += delegate(object sender, DrawItemEventArgs e)
         {
@@ -174,16 +175,12 @@ class Muattim : Form
         {
             Bind();
         };
-        var hint = Caption("Ctrl + Alt + End   ·   إلغاء التعتيم", 5, 235, 282, 30, 9, muted);
+        var hint = Caption("Ctrl + Alt + End   ·   إلغاء التعتيم", 5, 235, 282, 30, 9, Palette.Muted);
         var hide = ActionButton("إخفاء", 16, 270, 102, delegate
         {
             meter.Back();
         });
         var reset = ActionButton("إلغاء التعتيم", 126, 270, 150, ResetDim);
-        reset.BackColor = mint;
-        reset.ForeColor = Color.White;
-        hide.BackColor = Palette.Ink;
-        hide.ForeColor = Color.White;
         var menu = new ContextMenuStrip
         {
             RightToLeft = RightToLeft.Yes
@@ -206,8 +203,40 @@ class Muattim : Form
         var lang = ActionButton("English", 16, 201, 140, delegate
         {
         });
-        lang.ForeColor = Palette.Teal;
-        var language = Caption("اللغة", 159, 201, 116, 34, 9, muted, ContentAlignment.MiddleRight);
+        var language = Caption("اللغة", 159, 201, 116, 34, 9, Palette.Muted, ContentAlignment.MiddleRight);
+        var dark = Check("", 239, Palette.Dark);
+        var glass = Check("", 239, Palette.Transparent);
+        dark.Width = glass.Width = 127;
+        hint.Top = 270;
+        hide.Top = reset.Top = 311;
+        Action applyTheme = delegate
+        {
+            settings.BackColor = Palette.Paper;
+            settings.ForeColor = Palette.Ink;
+            foreach (Control c in settings.Controls)
+            {
+                c.BackColor = c is Button || c is ComboBox ? Palette.Tile : Palette.Paper;
+                c.ForeColor = c is Label ? Palette.Muted : Palette.Ink;
+                if (c is Button && c.Text.EndsWith("%"))
+                    c.ForeColor = c.Text.StartsWith("-") ? Palette.Teal : Palette.Coral;
+            }
+            title.ForeColor = Palette.Ink;
+            reset.BackColor = Palette.Teal;
+            reset.ForeColor = Palette.Paper;
+            meter.RefreshTheme();
+        };
+        dark.CheckedChanged += delegate
+        {
+            Palette.Dark = dark.Checked;
+            Save("Dark", Palette.Dark ? 1 : 0);
+            applyTheme();
+        };
+        glass.CheckedChanged += delegate
+        {
+            Palette.Transparent = glass.Checked;
+            Save("Transparent", Palette.Transparent ? 1 : 0);
+            applyTheme();
+        };
         Action localize = delegate
         {
             Text = T("مُعتّم", "Muattim");
@@ -238,6 +267,11 @@ class Muattim : Form
             hide.Left = en ? auto.Right - hide.Width : auto.Left;
             reset.Left = en ? auto.Left : auto.Right - reset.Width;
             keys.Left = lang.Left = en ? auto.Right - keys.Width : auto.Left;
+            dark.Text = T("الوضع الداكن", "Dark mode");
+            glass.Text = T("الشفافية", "Transparency");
+            glass.RightToLeft = dark.RightToLeft = auto.RightToLeft;
+            dark.Left = en ? auto.Left : auto.Right - dark.Width;
+            glass.Left = en ? auto.Right - glass.Width : auto.Left;
             meter.Language(en);
             if (ready)
                 Render(current);
@@ -250,6 +284,7 @@ class Muattim : Form
         };
         localize();
         meter.Attach(settings, keys);
+        applyTheme();
         var handle = Handle;
         Bind();
         if (!RegisterHotKey(handle, 3, 3, 35))
@@ -595,4 +630,3 @@ class Muattim : Form
         }
     }
 }
-

@@ -4,7 +4,14 @@ using System.Windows.Forms;
 
 static class Palette
 {
-    public static readonly Color Ink = Color.FromArgb(38, 40, 42), Paper = Color.FromArgb(244, 246, 246), Teal = Color.FromArgb(19, 125, 109), Coral = Color.FromArgb(201, 70, 62), Muted = Color.FromArgb(84, 96, 101);
+    public static bool Dark = true;
+    public static bool Transparent = true;
+    public static Color Ink { get { return Dark ? Color.White : Color.FromArgb(14, 34, 50); } }
+    public static Color Paper { get { return Dark ? Color.FromArgb(17, 35, 50) : Color.FromArgb(235, 245, 251); } }
+    public static Color Tile { get { return Dark ? Color.FromArgb(43, 63, 78) : Color.White; } }
+    public static Color Teal { get { return Dark ? Color.FromArgb(129, 218, 255) : Color.FromArgb(0, 93, 146); } }
+    public static Color Coral { get { return Dark ? Color.FromArgb(255, 205, 98) : Color.FromArgb(147, 83, 0); } }
+    public static Color Muted { get { return Dark ? Color.FromArgb(211, 229, 240) : Color.FromArgb(49, 75, 92); } }
     public static GraphicsPath Box(int x, int y, int w, int h, int r)
     {
         var p = new GraphicsPath();
