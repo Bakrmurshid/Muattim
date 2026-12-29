@@ -142,11 +142,12 @@ class Muattim : Form
         };
         remember = Check("تذكّر التعتيم عند بدء التشغيل", 108, Read("Remember", 1) != 0);
         mini = Check("البدء مصغّراً بجوار الساعة", 135, Read("Mini", 1) != 0);
+        Label edition = null, location = null;
         if (Preferences.Portable)
         {
             auto.Visible = mini.Visible = false;
-            Caption("Muattim  ·  Portable", 14, 80, 264, 27, 9, muted);
-            Caption("settings.json", 14, 135, 264, 27, 9, muted);
+            edition = Caption("", 14, 80, 264, 27, 9, muted);
+            location = Caption("", 14, 135, 264, 27, 9, muted);
         }
 
         remember.CheckedChanged += delegate
@@ -160,6 +161,13 @@ class Muattim : Form
         };
         var shortcut = Caption("رفع وخفض السطوع", 159, 169, 116, 30, 9, muted, ContentAlignment.MiddleRight);
         keys = Add(new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList }, "", 16, 170, 140, 30);
+        keys.DrawMode = DrawMode.OwnerDrawFixed;
+        keys.DrawItem += delegate(object sender, DrawItemEventArgs e)
+        {
+            if (e.Index < 0) return;
+            e.DrawBackground();
+            TextRenderer.DrawText(e.Graphics, keys.Items[e.Index].ToString(), keys.Font, e.Bounds, e.ForeColor, TextFormatFlags.VerticalCenter | TextFormatFlags.Left);
+        };
         keys.Items.AddRange(new object[] { "Ctrl + Alt + ↑ / ↓", "Alt + Shift + ↑ / ↓", "Ctrl + Shift + ↑ / ↓", "بدون اختصار" });
         keys.SelectedIndex = Math.Min(3, Math.Max(0, Read("Keys", 0)));
         keys.SelectedIndexChanged += delegate
@@ -203,6 +211,11 @@ class Muattim : Form
         Action localize = delegate
         {
             Text = T("مُعتّم", "Muattim");
+            if (Preferences.Portable)
+            {
+                edition.Text = T("النسخة المحمولة", "Portable edition");
+                location.Text = T("تُحفظ الإعدادات بجوار التطبيق", "Settings are saved next to the app");
+            }
             lang.Text = T("English", "العربية");
             language.Text = T("اللغة", "Language");
             auto.Text = T("تشغيل مُعتّم عند تسجيل الدخول", "Start Muattim when I sign in");
@@ -582,3 +595,4 @@ class Muattim : Form
         }
     }
 }
+

@@ -49,6 +49,7 @@ class Meter : FloatPanel
     public void Language(bool english)
     {
         en = english;
+        card.Padding = en ? new Padding(S(46), 0, 0, 0) : new Padding(0, 0, S(46), 0);
         Text = T("مُعتّم", "Muattim");
         card.Text = T("السطوع", "Brightness");
         card.Invalidate();
@@ -289,6 +290,13 @@ class Meter : FloatPanel
         {
             if (e.Button != MouseButtons.Left)
                 return;
+            if (en ? e.X < S(46) : e.X >= S(292))
+            {
+                if (e.Y < S(60)) Back();
+                else if (e.Y < S(112)) open();
+                return;
+            }
+            if (editing) return;
             if (e.Y >= S(173))
             {
                 open();
@@ -296,15 +304,15 @@ class Meter : FloatPanel
             else if (e.Y >= S(91) && e.Y < S(154))
             {
                 sliding = true;
-                SetLevel(e.X);
+                SetLevel(e.X - (en ? S(46) : 0));
             }
-            else if (e.Y < S(40) && (en ? e.X > S(244) : e.X < S(48)))
+            else if (e.Y < S(40) && (en ? e.X > S(290) : e.X < S(48)))
                 Dismiss();
         };
         card.MouseMove += delegate (object s, MouseEventArgs e)
         {
             if (sliding && e.Button == MouseButtons.Left)
-                SetLevel(e.X);
+                SetLevel(e.X - (en ? S(46) : 0));
         };
         card.MouseUp += delegate
         {
@@ -373,6 +381,7 @@ class Meter : FloatPanel
         hover.Stop();
         Popup();
         settings.Show();
+        card.Invalidate();
     }
 
     public void Back()
@@ -397,7 +406,7 @@ class Meter : FloatPanel
     {
         if (!Visible)
             return;
-        card.Bounds = new Rectangle(Math.Max(bar.Left, Math.Min(bar.Right - S(292), Left + Width / 2 - S(146))), bar.Top - S(editing ? 328 : 229), S(292), S(editing ? 321 : 222));
+        card.Bounds = new Rectangle(Math.Max(bar.Left, Math.Min(bar.Right - S(338), Left + Width / 2 - S(169))), bar.Top - S(editing ? 328 : 229), S(338), S(editing ? 321 : 222));
         int round = 2;
         DwmSetWindowAttribute(card.Handle, 33, ref round, 4);
         card.Show();
@@ -482,12 +491,19 @@ class Meter : FloatPanel
 
     void PaintCard(object sender, PaintEventArgs e)
     {
-        if (editing)
-            return;
         var g = e.Graphics;
         g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
         g.ScaleTransform(scale, scale);
         g.SmoothingMode = SmoothingMode.AntiAlias;
+        g.Clear(Palette.Ink);
+        int rail = en ? 0 : 292;
+        using (var path = Palette.Box(rail + 6, editing ? 62 : 14, 34, 34, 9))
+        using (var brush = new SolidBrush(Palette.Teal))
+            g.FillPath(brush, path);
+        LabelAt(g, "☀", 21, Color.White, rail, 12, 46, 36, false);
+        LabelAt(g, "⚙", 21, Color.White, rail, 60, 46, 36, false);
+        if (editing) return;
+        if (en) g.TranslateTransform(46, 0);
         Color grey = Palette.Muted;
         g.FillRectangle(Brushes.White, 0, 0, 292, 222);
         using (var dark = new SolidBrush(Palette.Ink))
@@ -533,3 +549,4 @@ class Meter : FloatPanel
         base.Dispose(disposing);
     }
 }
+
