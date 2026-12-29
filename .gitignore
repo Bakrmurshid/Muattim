@@ -1,3 +1,5 @@
 Muattim.exe
 *.pdb
 .vs/
+dist/
+portable/
