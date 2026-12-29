@@ -1,42 +1,44 @@
 <div align="center">
 
-[![مُعتّم، تحكّم في سطوع الشاشة من شريط المهام](docs/cover-ar.png)](https://github.com/Bakrmurshid/Muattim/releases/latest/download/Muattim.exe)
+![مُعتّم لويندوز](docs/cover-ar.png)
 
-[![تنزيل أحدث إصدار](https://img.shields.io/github/v/release/Bakrmurshid/Muattim?label=%D8%AA%D9%86%D8%B2%D9%8A%D9%84&color=0879cc)](https://github.com/Bakrmurshid/Muattim/releases/latest/download/Muattim.exe) [![عدد التنزيلات](https://img.shields.io/github/downloads/Bakrmurshid/Muattim/total?label=%D8%A7%D9%84%D8%AA%D9%86%D8%B2%D9%8A%D9%84%D8%A7%D8%AA&color=008990)](https://github.com/Bakrmurshid/Muattim/releases) [![Windows 11](https://img.shields.io/badge/Windows-11-1475ba)](#التوافق) [![MIT](https://img.shields.io/badge/%D8%A7%D9%84%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-MIT-659800)](LICENSE) [![حالة البناء](https://img.shields.io/github/actions/workflow/status/Bakrmurshid/Muattim/build.yml?branch=main&label=%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1)](https://github.com/Bakrmurshid/Muattim/actions/workflows/build.yml)
+[![تنزيل النسخة المحمولة · ZIP](https://img.shields.io/badge/%D8%AA%D9%86%D8%B2%D9%8A%D9%84%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%85%D9%88%D9%84%D8%A9%20%C2%B7%20ZIP-137D6D?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Bakrmurshid/Muattim/releases/download/v1.1.0/Muattim-Portable.zip) &nbsp; [![تنزيل المثبت · EXE](https://img.shields.io/badge/%D8%AA%D9%86%D8%B2%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%AB%D8%A8%D8%AA%20%C2%B7%20EXE-26282A?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Bakrmurshid/Muattim/releases/download/v1.1.0/Muattim-Setup.exe)
 
-**[تنزيل مُعتّم لويندوز](https://github.com/Bakrmurshid/Muattim/releases/latest/download/Muattim.exe)** · [English](README.md)
+[![تنزيل أحدث إصدار](https://img.shields.io/github/v/release/Bakrmurshid/Muattim?label=%D8%AA%D9%86%D8%B2%D9%8A%D9%84&color=0879cc)](https://github.com/Bakrmurshid/Muattim/releases/download/v1.1.0/Muattim-Portable.zip) [![عدد التنزيلات](https://img.shields.io/github/downloads/Bakrmurshid/Muattim/total?label=%D8%A7%D9%84%D8%AA%D9%86%D8%B2%D9%8A%D9%84%D8%A7%D8%AA&color=008990)](https://github.com/Bakrmurshid/Muattim/releases) [![Windows 11](https://img.shields.io/badge/Windows-11-1475ba)](#التوافق) [![MIT](https://img.shields.io/badge/%D8%A7%D9%84%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-MIT-659800)](LICENSE) [![حالة البناء](https://img.shields.io/github/actions/workflow/status/Bakrmurshid/Muattim/build.yml?branch=main&label=%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1)](https://github.com/Bakrmurshid/Muattim/actions/workflows/build.yml)
+
+[English](README.md) · [تفاصيل الإصدار](https://github.com/Bakrmurshid/Muattim/releases/tag/v1.1.0)
 
 </div>
 
 <div dir="rtl">
 
-## كيف يعمل مُعتّم؟
+## اختر نسختك
 
-إذا بقيت الشاشة ساطعة عند 0%، اسحب المؤشر إلى ما دون الصفر. يضيف مُعتّم طبقة تعتيم تصل إلى 95%، ويزيلها عند رفع سطوع ويندوز فوق الصفر.
+- **المحمولة (نوصي بها)**، فك ضغط الملف في مجلد يسمح بالكتابة، ثم شغّل `Muattim-Portable.exe`. تُحفظ إعداداتك في `settings.json` بجوار التطبيق. انسخ المجلد كاملًا لنقلها إلى جهاز آخر.
+- **نسخة التثبيت**، شغّل `Muattim-Setup.exe` لإضافة التطبيق إلى قائمة ابدأ وتشغيله عند تسجيل الدخول. يمكنك إزالته من إعدادات ويندوز.
 
-## طريقة الاستخدام
+أغلق النسخة السابقة من قائمة المؤشر قبل التبديل. إذا انتقلت إلى المحمولة، عطّل التشغيل التلقائي في نسختك السابقة أولًا. الملفان غير موقّعين رقميًا.
 
-1. احفظ **Muattim.exe** في مجلد ثابت وشغّله مباشرة. الإصدار الأول غير موقّع رقميًا.
-2. مرّر الماوس فوق رمز الشمس، ثم اختر **Settings** واضغط **العربية**.
-3. غيّر السطوع بعجلة الماوس أو اسحب المؤشر على شريط المهام لتغيير مكانه.
-4. انقر مرتين لإلغاء التعتيم، أو انقر بزر الماوس الأيمن لتثبيت المؤشر أو الخروج.
+## اضبط السطوع
 
-يعمل مُعتّم عند تسجيل الدخول. عطّل هذا الخيار من الإعدادات قبل نقل الملف أو حذفه.
+مرّر الماوس فوق الشمس وحرّك العجلة. إذا بقيت الشاشة ساطعة عند الصفر، اسحب الشريط إلى اليسار لتعتيم إضافي يصل إلى 95%. انقر مرتين على المؤشر لإلغاء التعتيم.
+
+اسحب المؤشر لنقله، أو انقر بزر الماوس الأيمن لتثبيته. لتغيير اللغة اختر **Settings** ثم **العربية**.
 
 <details>
-<summary>عرض الإعدادات</summary>
+<summary>معاينة الإعدادات</summary>
 
-<img src="docs/settings-ar.png" alt="إعدادات مُعتّم بالعربية" width="320">
+<img src="docs/settings-ar.png" width="340" alt="إعدادات النسخة المحمولة">
 
 </details>
 
 ## التوافق
 
-اختبرنا مُعتّم على شاشة حاسوب محمول داخلية بنظام ويندوز 11. يتطلب ‎.NET Framework 4.x وشاشة تدعم ضبط السطوع عبر WMI. تغطي طبقة التعتيم جميع الشاشات المتصلة.
+يحتاج مُعتّم إلى شاشة تدعم ضبط السطوع عبر WMI وإطار ‎.NET Framework 4.x. صُمم لشاشات الحواسيب المحمولة على ويندوز 11. تشمل طبقة التعتيم كل الشاشات المتصلة.
 
 ## بناء التطبيق
 
-شغّل `./build.ps1` في PowerShell على ويندوز 64 بت مع مترجم ‎.NET Framework 4.x لإنشاء ملف `Muattim.exe`.
+شغّل `./build.ps1` في PowerShell على ويندوز 64 بت. لإنشاء المثبّت أيضًا، مرّر مسار مترجم Inno Setup 6 باستخدام `-InnoCompiler`. تجد الملفات في `dist`.
 
 [ترخيص MIT](LICENSE) © 2026 Bakr
 
